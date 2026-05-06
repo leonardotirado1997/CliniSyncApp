@@ -1,0 +1,16 @@
+diff --git a/node_modules/@react-native-community/cli-server-api/build/statusPageMiddleware.js b/node_modules/@react-native-community/cli-server-api/build/statusPageMiddleware.js
+index 56a3c57..6d239f8 100644
+--- a/node_modules/@react-native-community/cli-server-api/build/statusPageMiddleware.js
++++ b/node_modules/@react-native-community/cli-server-api/build/statusPageMiddleware.js
+@@ -16,7 +16,10 @@ exports.default = statusPageMiddleware;
+  * running on 8081 and not another program / service.
+  */
+ function statusPageMiddleware(_req, res) {
+-  res.setHeader('X-React-Native-Project-Root', process.cwd());
++  // Encode path to avoid invalid header chars (e.g. spaces, accented chars in path)
++  const projectRoot = process.cwd();
++  const safeValue = Buffer.from(projectRoot, 'utf8').toString('base64');
++  res.setHeader('X-React-Native-Project-Root', safeValue);
+   res.end('packager-status:running');
+ }
+ 

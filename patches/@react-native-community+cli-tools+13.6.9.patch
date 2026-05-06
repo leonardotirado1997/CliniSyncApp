@@ -1,0 +1,17 @@
+diff --git a/node_modules/@react-native-community/cli-tools/build/isPackagerRunning.js b/node_modules/@react-native-community/cli-tools/build/isPackagerRunning.js
+index 60b1077..d55716c 100644
+--- a/node_modules/@react-native-community/cli-tools/build/isPackagerRunning.js
++++ b/node_modules/@react-native-community/cli-tools/build/isPackagerRunning.js
+@@ -28,9 +28,11 @@ async function isPackagerRunning(packagerPort = process.env.RCT_METRO_PORT || '8
+     } = await (0, _fetch.fetch)(`http://localhost:${packagerPort}/status`);
+     try {
+       if (data === 'packager-status:running') {
++        const raw = headers.get('X-React-Native-Project-Root') ?? '';
++        const root = raw ? Buffer.from(raw, 'base64').toString('utf8') : '';
+         return {
+           status: 'running',
+-          root: headers.get('X-React-Native-Project-Root') ?? ''
++          root
+         };
+       }
+     } catch (_error) {

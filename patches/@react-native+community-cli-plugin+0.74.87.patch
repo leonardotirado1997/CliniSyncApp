@@ -1,0 +1,18 @@
+diff --git a/node_modules/@react-native/community-cli-plugin/dist/utils/isDevServerRunning.js b/node_modules/@react-native/community-cli-plugin/dist/utils/isDevServerRunning.js
+index 2a2a391..7ae2b21 100644
+--- a/node_modules/@react-native/community-cli-plugin/dist/utils/isDevServerRunning.js
++++ b/node_modules/@react-native/community-cli-plugin/dist/utils/isDevServerRunning.js
+@@ -40,8 +40,11 @@ async function isDevServerRunning(devServerUrl, projectRoot) {
+       `${devServerUrl}/status`
+     );
+     const body = await statusResponse.text();
+-    return body === "packager-status:running" &&
+-      statusResponse.headers.get("X-React-Native-Project-Root") === projectRoot
++    const headerRoot = statusResponse.headers.get("X-React-Native-Project-Root");
++    const decodedRoot = headerRoot
++      ? Buffer.from(headerRoot, 'base64').toString('utf8')
++      : '';
++    return body === "packager-status:running" && decodedRoot === projectRoot
+       ? "matched_server_running"
+       : "port_taken";
+   } catch (e) {
